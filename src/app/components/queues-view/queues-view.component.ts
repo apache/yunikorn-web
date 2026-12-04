@@ -37,8 +37,6 @@ export interface QueueLevel {
   next: string;
 }
 
-export const MAX_QUEUE_LEVELS = 5;
-
 @Component({
   selector: 'app-queues-view',
   templateUrl: './queues-view.component.html',
@@ -126,14 +124,19 @@ export class QueuesViewComponent implements OnInit {
   }
 
   toggleQueueChildrenView(data: ToggleQueueChildrenEvent) {
-    const isExpanded = data.queueItem.isExpanded;
-    const children = data.queueItem.children;
-    if (isExpanded && data.nextLevel && children) {
+    const queueItem = data.queueItem;
+    const children = queueItem.children;
+    // Clear every rack below the toggled queue first: a sibling that was expanded
+    // before may still have its subtree showing in the deeper levels.
+    this.closeQueueRacks(data.nextLevel);
+    this.collapseSiblingQueues(queueItem);
+    if (queueItem.isExpanded && data.nextLevel && children) {
       this.queueList[data.nextLevel] = this.sortQueueListByName(children);
+      if (this.selectedQueue && !this.isQueueVisible(this.selectedQueue)) {
+        this.closeQueueDrawer();
+      }
     } else {
-      this.queueList[data.nextLevel] = null;
-      this.closeQueueRacks(data.nextLevel);
-      this.collapseChildrenQueues(data.queueItem);
+      this.collapseChildrenQueues(queueItem);
       this.closeQueueDrawer();
     }
   }
@@ -153,10 +156,29 @@ export class QueuesViewComponent implements OnInit {
   }
 
   closeQueueRacks(currentLevel: string) {
-    const level = +currentLevel.split('_')[1];
-    for (let index = MAX_QUEUE_LEVELS; index >= level; index--) {
-      this.queueList[`level_0${index}`] = null;
+    const start = this.queueLevels.findIndex((obj) => obj.level === currentLevel);
+    if (start < 0) {
+      return;
     }
+    this.queueLevels.slice(start).forEach((obj) => {
+      this.queueList[obj.level] = null;
+    });
+  }
+
+  collapseSiblingQueues(queue: QueueInfo) {
+    const siblings = queue.parentQueue?.children;
+    if (siblings) {
+      siblings.forEach((sibling) => {
+        if (sibling !== queue) {
+          sibling.isExpanded = false;
+          this.collapseChildrenQueues(sibling);
+        }
+      });
+    }
+  }
+
+  isQueueVisible(queue: QueueInfo) {
+    return this.queueLevels.some((obj) => !!this.queueList[obj.level]?.includes(queue));
   }
 
   collapseChildrenQueues(queue: QueueInfo) {

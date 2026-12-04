@@ -23,6 +23,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterTestingModule } from '@angular/router/testing';
 import { QueueRackComponent } from '@app/components/queue-rack/queue-rack.component';
+import { QueueInfo } from '@app/models/queue-info.model';
 import { SchedulerService } from '@app/services/scheduler/scheduler.service';
 import { MockNgxSpinnerService, MockSchedulerService } from '@app/testing/mocks';
 import { MockComponent } from 'ng-mocks';
@@ -34,7 +35,7 @@ describe('QueuesViewComponent', () => {
   let component: QueuesViewComponent;
   let fixture: ComponentFixture<QueuesViewComponent>;
 
-  beforeAll(() => {
+  beforeEach(() => {
     TestBed.configureTestingModule({
       declarations: [QueuesViewComponent, MockComponent(QueueRackComponent)],
       imports: [
@@ -59,5 +60,83 @@ describe('QueuesViewComponent', () => {
 
   it('should create the component', () => {
     expect(component).toBeTruthy();
+  });
+
+  describe('toggleQueueChildrenView', () => {
+    let root: QueueInfo;
+    let queueA: QueueInfo;
+    let queueB: QueueInfo;
+    let childA1: QueueInfo;
+    let childB1: QueueInfo;
+    let grandChildA1: QueueInfo;
+
+    const makeQueue = (name: string, parent: QueueInfo | null): QueueInfo => {
+      const queue = new QueueInfo();
+      queue.queueName = name;
+      queue.parentQueue = parent;
+      if (parent) {
+        parent.children = [...(parent.children ?? []), queue];
+      }
+      return queue;
+    };
+
+    const expand = (queue: QueueInfo, nextLevel: string) => {
+      // Mirror QueueRackComponent.toggleQueueChildren for the clicked rack.
+      queue.parentQueue?.children?.forEach((sibling) => {
+        if (sibling !== queue) {
+          sibling.isExpanded = false;
+        }
+      });
+      queue.isExpanded = !queue.isExpanded;
+      component.toggleQueueChildrenView({ queueItem: queue, nextLevel });
+    };
+
+    beforeEach(() => {
+      root = makeQueue('root', null);
+      queueA = makeQueue('root.a', root);
+      queueB = makeQueue('root.b', root);
+      childA1 = makeQueue('root.a.a1', queueA);
+      childB1 = makeQueue('root.b.b1', queueB);
+      grandChildA1 = makeQueue('root.a.a1.x', childA1);
+      component.rootQueue = root;
+      component.queueList = { level_00: [root] };
+    });
+
+    it('should clear the deeper levels of a sibling when another parent is expanded', () => {
+      expand(root, 'level_01');
+      expand(queueA, 'level_02');
+      expand(childA1, 'level_03');
+      expect(component.queueList['level_03']).toEqual([grandChildA1]);
+
+      expand(queueB, 'level_02');
+
+      expect(component.queueList['level_02']).toEqual([childB1]);
+      expect(component.queueList['level_03']).toBeNull();
+      expect(queueA.isExpanded).toBe(false);
+      expect(childA1.isExpanded).toBe(false);
+    });
+
+    it('should close the drawer when the selected queue is no longer visible', () => {
+      expand(root, 'level_01');
+      expand(queueA, 'level_02');
+      childA1.isSelected = true;
+      component.onQueueItemSelected(childA1);
+      expect(component.selectedQueue).toBe(childA1);
+
+      expand(queueB, 'level_02');
+
+      expect(component.selectedQueue).toBeNull();
+      expect(childA1.isSelected).toBe(false);
+    });
+
+    it('should keep the drawer open when the selected queue stays visible', () => {
+      expand(root, 'level_01');
+      queueA.isSelected = true;
+      component.onQueueItemSelected(queueA);
+
+      expand(queueB, 'level_02');
+
+      expect(component.selectedQueue).toBe(queueA);
+    });
   });
 });
