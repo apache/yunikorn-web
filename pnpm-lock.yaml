@@ -7,52 +7,46 @@ importers:
     configDependencies: {}
     packageManagerDependencies:
       '@pnpm/exe':
-        specifier: 11.17.0
-        version: 11.17.0
+        specifier: '>=11.0.0 <12.0.0'
+        version: 11.29.0
       pnpm:
-        specifier: 11.17.0
-        version: 11.17.0
+        specifier: '>=11.0.0 <12.0.0'
+        version: 11.29.0
 
 packages:
 
-  '@pnpm/exe@11.17.0':
-    resolution: {integrity: sha512-lZWoAn5iAmIX0oiez/CeXIhVo1VGJn78VdQRTHFJWcldN/FjvfN1DKYFLeZHKIyZ0fKTjfojruVJhzOBD1Ribg==}
+  '@pnpm/exe@11.29.0':
+    resolution: {integrity: sha512-+fhzpBt1Fl7vsuxS/KtMWEQABe1jTXdSHhIXUeNXYPqLvpokct6zMB1Wg1UUllyGb6wHS//5HIRVrqOnJ1UrRA==}
     hasBin: true
 
-  '@pnpm/linux-arm64@11.17.0':
-    resolution: {integrity: sha512-SKMkhu6HHgWbN8JfhK+QCHnky62EASkD8Ip6krwWYtHWBFKDz/nAFRf2n6YjuqY/aZMGZmP6Phn1woUe7xpGkA==}
+  '@pnpm/linux-arm64@11.29.0':
+    resolution: {integrity: sha512-29Z8xK3Rv8weXH31wEMlOgwubHn/Yp8HvaqVfoU2Z6sKWQcXDxJ6QBDWK+CSHxaAg/29jIgchnMUOnYVzBJhSQ==}
     cpu: [arm64]
     os: [linux]
 
-  '@pnpm/linux-x64@11.17.0':
-    resolution: {integrity: sha512-2ua1+O9zFrebCMIcTSxAIG0w+k01PqYkFzMAvTtf7zEcmkSO0PiDvnhEtVqziXT8CVDSIILPYxx29uhAJzupzA==}
+  '@pnpm/linux-x64@11.29.0':
+    resolution: {integrity: sha512-/Dp5Ah1+/cTou+o6lEMiK6dsdo+pT3gi4ISGHvELnvQ6CrePqZmSQr2XO+bRIuIPEuZ6fPeoYMs25twA88wbfg==}
     cpu: [x64]
     os: [linux]
 
-  '@pnpm/linuxstatic-arm64@11.17.0':
-    resolution: {integrity: sha512-lf0AqTzwcDZMesK5bl3IElOrmiHFqrnGN24Z974smIZIlXQq0h8vkda8UlvDYxIyPkDq/+XmOGI4qAfc33Fcow==}
-    cpu: [arm64]
-    os: [linux]
-    libc: [musl]
-
-  '@pnpm/linuxstatic-x64@11.17.0':
-    resolution: {integrity: sha512-+CO5KvfRcAJCm5a1A1sDI7/FKplJW1dHxdY+6xv8F53h8F4Mvk9839HoQpv1NtQMFxtFXOMcRm1TmdQEIBz3FQ==}
+  '@pnpm/linuxstatic-x64@11.29.0':
+    resolution: {integrity: sha512-pgZQ/zl3qXNr2sI+nnGfBRT3vpzDmiTUnXs6nDvitPavQxPMCGNMZUCDllYwR24cMbDxXYyufiQ0HGDxaW/maA==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@pnpm/macos-arm64@11.17.0':
-    resolution: {integrity: sha512-EQHPo5DLYvJ3kl9f5uSTyq9AvB1IYPmcDQXeU7CN0B74pZoJyKqsiPfuAQ/vr+eKD5ecbYL6jmbhlb5gWqjENA==}
+  '@pnpm/macos-arm64@11.29.0':
+    resolution: {integrity: sha512-9vXImE10S+SXZNhLr65Aghbi++vgB0/F3KNhXhO+/jsRrfQ6upshpDexw/z+cvQyzcBi0SW3BUT6NYECXSBV2g==}
     cpu: [arm64]
     os: [darwin]
 
-  '@pnpm/win-arm64@11.17.0':
-    resolution: {integrity: sha512-FPws2ER3+0h4EHS9UxEuAgAXgsUghSdsSjzSgDps9y9fvWl5q1HVVpixlezXf/roca8j9TPxnkGPo8+xaIWNRw==}
+  '@pnpm/win-arm64@11.29.0':
+    resolution: {integrity: sha512-PuxSDWHVerASzgyKivkKyu/hYzfffdg4kWSHbqSJk0/Tz9c0iQqfGIPXZt+cHLf1LnYGVsE1Aic0FF9TRCs2zQ==}
     cpu: [arm64]
     os: [win32]
 
-  '@pnpm/win-x64@11.17.0':
-    resolution: {integrity: sha512-4YhOi214A9Ou9Zfg93oCEhU6a1vizebiqVAlEdYNGmd3zeyf7wv2K0Ek8oDQpSX32QXEGIhvF3Y/Ss1EDI7DFg==}
+  '@pnpm/win-x64@11.29.0':
+    resolution: {integrity: sha512-K10hoSG6QH+GN7KFsPhXSxxJ/X1LkbBng9ZGwTgQ/yE0BfNBy3aL8wytJQ1rOmS3vWR21X0DAkSFS3SURE6L2w==}
     cpu: [x64]
     os: [win32]
 
@@ -116,45 +110,41 @@ packages:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
 
-  pnpm@11.17.0:
-    resolution: {integrity: sha512-zKPOozKtJUu4QUX5ZtGfSHlhUhA0b8kseaBH8joNezzKPDeS8AdrofGDHSd++88KkRmzGppg7Kf7PWIx8zHvcg==}
+  pnpm@11.29.0:
+    resolution: {integrity: sha512-2RP5s3zV/meABS6Al3Ttq7e9z2mm5tm4/Ts4vAUvqKfYkbbCAaOPtQSgf/zi5ejCYu9U+49X22LyLTU6MLyKlg==}
     engines: {node: '>=22.13'}
     hasBin: true
 
 snapshots:
 
-  '@pnpm/exe@11.17.0':
+  '@pnpm/exe@11.29.0':
     dependencies:
       '@reflink/reflink': 0.1.19
       detect-libc: 2.1.2
     optionalDependencies:
-      '@pnpm/linux-arm64': 11.17.0
-      '@pnpm/linux-x64': 11.17.0
-      '@pnpm/linuxstatic-arm64': 11.17.0
-      '@pnpm/linuxstatic-x64': 11.17.0
-      '@pnpm/macos-arm64': 11.17.0
-      '@pnpm/win-arm64': 11.17.0
-      '@pnpm/win-x64': 11.17.0
+      '@pnpm/linux-arm64': 11.29.0
+      '@pnpm/linux-x64': 11.29.0
+      '@pnpm/linuxstatic-x64': 11.29.0
+      '@pnpm/macos-arm64': 11.29.0
+      '@pnpm/win-arm64': 11.29.0
+      '@pnpm/win-x64': 11.29.0
 
-  '@pnpm/linux-arm64@11.17.0':
+  '@pnpm/linux-arm64@11.29.0':
     optional: true
 
-  '@pnpm/linux-x64@11.17.0':
+  '@pnpm/linux-x64@11.29.0':
     optional: true
 
-  '@pnpm/linuxstatic-arm64@11.17.0':
+  '@pnpm/linuxstatic-x64@11.29.0':
     optional: true
 
-  '@pnpm/linuxstatic-x64@11.17.0':
+  '@pnpm/macos-arm64@11.29.0':
     optional: true
 
-  '@pnpm/macos-arm64@11.17.0':
+  '@pnpm/win-arm64@11.29.0':
     optional: true
 
-  '@pnpm/win-arm64@11.17.0':
-    optional: true
-
-  '@pnpm/win-x64@11.17.0':
+  '@pnpm/win-x64@11.29.0':
     optional: true
 
   '@reflink/reflink-darwin-arm64@0.1.19':
@@ -194,7 +184,7 @@ snapshots:
 
   detect-libc@2.1.2: {}
 
-  pnpm@11.17.0: {}
+  pnpm@11.29.0: {}
 
 ---
 lockfileVersion: '9.0'
@@ -204,88 +194,19 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  fast-uri@<=3.1.1: 3.1.2
-  lodash@>=4.0.0 <=4.18.0: 4.18.1
-  hono@<4.12.18: 4.12.18
-  postcss@<8.5.10: 8.5.10
   picomatch@>=4.0.0 <4.0.4: 4.0.4
   picomatch@< 2.3.2: 2.3.2
-  qs@<=6.15.1: 6.15.2
   '@babel/core@<=7.29.0': ^7.29.1
   '@hono/node-server@>=1.19.10 <2.1.3': ^2.1.3
   '@modelcontextprotocol/sdk@<1.32.0': ^1.32.0
-  '@modelcontextprotocol/sdk@>=1.10.0 <1.30.1': ^1.30.1
-  '@modelcontextprotocol/sdk@>=1.12.0 <1.31.0': ^1.31.0
-  '@modelcontextprotocol/sdk@>=1.24.0 <1.32.0': ^1.32.0
-  '@modelcontextprotocol/sdk@>=1.3.0 <1.32.0': ^1.32.0
-  '@modelcontextprotocol/sdk@>=1.6.0 <1.32.0': ^1.32.0
-  baseline-browser-mapping@>=2.0.0 <2.11.0: ^2.11.0
   browserslist@<=4.28.6: ^4.28.7
   esbuild@>=0.27.3 <0.28.1: ^0.28.1
-  fast-uri@>=3.0.0 <3.1.3: ^3.1.3
-  fast-uri@>=3.0.0 <3.1.5: ^3.1.5
-  fast-uri@>=3.0.0 <3.1.6: ^3.1.6
-  fast-uri@>=3.0.0 <3.1.7: ^3.1.7
-  fast-uri@>=3.0.0 <3.1.8: ^3.1.8
-  fast-uri@>=3.0.0 <3.1.9: ^3.1.9
-  fast-uri@>=3.0.0 <=3.1.3: ^3.1.4
-  fast-uri@>=3.1.2 <3.1.6: ^3.1.6
-  glob@<=14.0.5: ^14.0.6
   glob@>=13.0.5 <=14.0.5: ^14.0.6
-  hono@<4.12.21: ^4.12.21
-  hono@<4.12.25: ^4.12.25
-  hono@<4.12.34: ^4.12.34
-  hono@<4.13.16: ^4.13.16
-  hono@<4.13.5: ^4.13.5
-  hono@<4.13.7: ^4.13.7
-  hono@>=3.12.0 <=4.13.15: ^4.13.16
-  hono@>=3.8.0 <4.12.34: ^4.12.34
-  hono@>=4.0.0 <4.12.27: ^4.12.27
-  hono@>=4.1.4 <=4.13.15: ^4.13.16
-  hono@>=4.11.8 <4.12.27: ^4.12.27
-  hono@>=4.12.0 <4.12.34: ^4.12.34
-  hono@>=4.12.4 <4.13.11: ^4.13.11
-  hono@>=4.3.3 <4.12.27: ^4.12.27
-  hono@>=4.5.1 <=4.13.15: ^4.13.16
-  hono@>=4.7.0 <4.12.34: ^4.12.34
   immutable@>=5.0.0-beta.1 <5.1.8: ^5.1.8
-  minimatch@>=7.0.0 <11.0.1: ^11.0.1
   minimatch@>=7.4.0 <=11.0.7: ^11.0.8
-  nanoid@<3.3.16: ^3.3.16
-  nanoid@<3.3.18: ^3.3.18
   pacote@>=11.2.7 <21.5.1: ^21.5.1
   piscina@>=5.0.0 <5.3.2: ^5.3.2
-  piscina@>=5.0.0-alpha.0 <=5.1.4: ^5.1.5
-  postcss@<=8.5.11: ^8.5.12
-  postcss@<=8.5.17: ^8.5.18
   postcss@<=8.5.22: ^8.5.23
-  qs@>=2.2.5 <6.16.0: ^6.16.0
-  qs@>=6.14.2 <=6.15.3: ^6.15.4
-  qs@>=6.7.0 <=6.16.0: ^6.16.1
-  source-map-js@>=1.0.0 <1.2.2: ^1.2.2
-  tar@<8.0.0: ^8.0.0
-  tar@<8.0.2: ^8.0.2
-  tar@>=7.0.0 <8.0.0: ^8.0.0
-  tar@>=7.5.0 <8.0.0: ^8.0.0
-  tar@>=7.5.22 <8.0.0: ^8.0.0
-  tar@>=7.5.5 <8.0.0: ^8.0.0
-  undici@>=4.0.0 <6.29.1: ^6.29.1
-  undici@>=4.2.1 <6.29.1: ^6.29.1
-  undici@>=5.15.0 <6.29.1: ^6.29.1
-  undici@>=6.23.0 <6.29.1: ^6.29.1
-  undici@>=6.5.0 <6.29.1: ^6.29.1
-  undici@>=7.0.0 <7.28.0: ^7.28.0
-  undici@>=7.0.0 <7.29.0: ^7.29.0
-  undici@>=7.0.0 <7.29.1: ^7.29.1
-  undici@>=7.0.0 <7.30.1: ^7.30.1
-  undici@>=7.1.0 <7.29.1: ^7.29.1
-  undici@>=7.11.0 <7.29.1: ^7.29.1
-  undici@>=7.15.0 <7.29.1: ^7.29.1
-  undici@>=7.15.0 <7.30.1: ^7.30.1
-  undici@>=7.18.0 <7.30.1: ^7.30.1
-  undici@>=7.23.0 <7.28.0: ^7.28.0
-  undici@>=7.24.1 <7.29.1: ^7.29.1
-  vite@>=7.0.0 <=7.3.4: ^7.3.5
   vite@>=7.0.0 <=7.3.6: ^7.3.7
   zod@<4.6.6: ^4.6.6
 
