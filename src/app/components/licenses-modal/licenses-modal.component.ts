@@ -35,7 +35,7 @@ export class LicensesModalComponent {
     private httpClient: HttpClient
   ) {
     // Licenses file is generated during build time and is available at /3rdpartylicenses.txt
-    // Dev mode uses the file from assets folder assets/example-licenses.txt
+    // The dev server does not serve it, so dev mode uses the project LICENSE file instead
     const licensePath = isDevMode() ? 'LICENSE' : '3rdpartylicenses.txt';
 
     this.httpClient.get(licensePath, { responseType: 'text' }).subscribe((data) => {
