@@ -101,12 +101,79 @@
           "vcore": 270
         },
         "preemptingResource": {},
-        "isLeaf": true,
+        "isLeaf": false,
         "isManaged": true,
         "properties": {},
         "parent": "root",
         "template": null,
-        "children": [],
+        "children": [
+          {
+            "queuename": "root.b.b1",
+            "status": "Active",
+            "partition": "",
+            "pendingResource": {},
+            "maxResource": {
+              "memory": 150000000,
+              "vcore": 150
+            },
+            "guaranteedResource": {
+              "memory": 100000000,
+              "vcore": 100
+            },
+            "allocatedResource": {
+              "memory": 100000000,
+              "vcore": 100
+            },
+            "preemptingResource": {},
+            "isLeaf": true,
+            "isManaged": true,
+            "properties": {},
+            "parent": "root.b",
+            "template": null,
+            "children": [],
+            "absUsedCapacity": {
+              "memory": 100,
+              "vcore": 100
+            },
+            "maxRunningApps": 0,
+            "runningApps": 0,
+            "currentPriority": -2147483648,
+            "allocatingAcceptedApps": []
+          },
+          {
+            "queuename": "root.b.b2",
+            "status": "Active",
+            "partition": "",
+            "pendingResource": {},
+            "maxResource": {
+              "memory": 150000000,
+              "vcore": 150
+            },
+            "guaranteedResource": {
+              "memory": 100000000,
+              "vcore": 100
+            },
+            "allocatedResource": {
+              "memory": 100000000,
+              "vcore": 100
+            },
+            "preemptingResource": {},
+            "isLeaf": true,
+            "isManaged": true,
+            "properties": {},
+            "parent": "root.b",
+            "template": null,
+            "children": [],
+            "absUsedCapacity": {
+              "memory": 100,
+              "vcore": 100
+            },
+            "maxRunningApps": 0,
+            "runningApps": 0,
+            "currentPriority": -2147483648,
+            "allocatingAcceptedApps": []
+          }
+        ],
         "absUsedCapacity": {
           "memory": 90,
           "vcore": 90
@@ -245,16 +312,104 @@
               "vcore": 80
             },
             "preemptingResource": {},
+            "isLeaf": false,
+            "isManaged": true,
+            "properties": {},
+            "parent": "root.a",
+            "template": null,
+            "children": [
+              {
+                "queuename": "root.a.a1.x",
+                "status": "Active",
+                "partition": "",
+                "pendingResource": {},
+                "maxResource": {
+                  "memory": 50000000,
+                  "vcore": 50
+                },
+                "guaranteedResource": {
+                  "memory": 50000000,
+                  "vcore": 50
+                },
+                "allocatedResource": {
+                  "memory": 30000000,
+                  "vcore": 30
+                },
+                "preemptingResource": {},
+                "isLeaf": true,
+                "isManaged": true,
+                "properties": {},
+                "parent": "root.a.a1",
+                "template": null,
+                "children": [],
+                "absUsedCapacity": {
+                  "memory": 60,
+                  "vcore": 60
+                },
+                "maxRunningApps": 0,
+                "runningApps": 0,
+                "currentPriority": -2147483648,
+                "allocatingAcceptedApps": []
+              },
+              {
+                "queuename": "root.a.a1.y",
+                "status": "Active",
+                "partition": "",
+                "pendingResource": {},
+                "maxResource": {
+                  "memory": 50000000,
+                  "vcore": 50
+                },
+                "guaranteedResource": {
+                  "memory": 50000000,
+                  "vcore": 50
+                },
+                "allocatedResource": {},
+                "preemptingResource": {},
+                "isLeaf": true,
+                "isManaged": true,
+                "properties": {},
+                "parent": "root.a.a1",
+                "template": null,
+                "children": [],
+                "absUsedCapacity": {},
+                "maxRunningApps": 0,
+                "runningApps": 0,
+                "currentPriority": -2147483648,
+                "allocatingAcceptedApps": []
+              }
+            ],
+            "absUsedCapacity": {
+              "memory": 80,
+              "vcore": 80
+            },
+            "maxRunningApps": 0,
+            "runningApps": 0,
+            "currentPriority": -2147483648,
+            "allocatingAcceptedApps": []
+          },
+          {
+            "queuename": "root.a.a2",
+            "status": "Active",
+            "partition": "",
+            "pendingResource": {},
+            "maxResource": {
+              "memory": 100000000,
+              "vcore": 100
+            },
+            "guaranteedResource": {
+              "memory": 100000000,
+              "vcore": 100
+            },
+            "allocatedResource": {},
+            "preemptingResource": {},
             "isLeaf": true,
             "isManaged": true,
             "properties": {},
             "parent": "root.a",
             "template": null,
             "children": [],
-            "absUsedCapacity": {
-              "memory": 80,
-              "vcore": 80
-            },
+            "absUsedCapacity": {},
             "maxRunningApps": 0,
             "runningApps": 0,
             "currentPriority": -2147483648,
