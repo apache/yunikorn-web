@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiErrorInfo } from '@app/models/api-error-info.model';
 
@@ -24,6 +24,7 @@ import { ApiErrorInfo } from '@app/models/api-error-info.model';
   selector: 'app-error-view',
   templateUrl: './error-view.component.html',
   styleUrls: ['./error-view.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class ErrorViewComponent implements OnInit {

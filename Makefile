@@ -151,7 +151,7 @@ PNPM_VERSION=11.29
 PNPM_BIN=$(TOOLS_DIR)/bin/pnpm
 
 # @angular/cli
-ANGULAR_CLI_VERSION=21.2.27
+ANGULAR_CLI_VERSION=22.3.2
 NG_BIN=$(TOOLS_DIR)/bin/ng
 
 WEB_SHA=$(shell git rev-parse --short=12 HEAD)

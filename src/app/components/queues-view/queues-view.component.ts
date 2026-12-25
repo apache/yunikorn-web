@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatDrawer } from '@angular/material/sidenav';
 import { MatSelectChange } from '@angular/material/select';
@@ -41,6 +41,7 @@ export interface QueueLevel {
   selector: 'app-queues-view',
   templateUrl: './queues-view.component.html',
   styleUrls: ['./queues-view.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class QueuesViewComponent implements OnInit {

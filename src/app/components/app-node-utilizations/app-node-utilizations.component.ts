@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { BarChartDataSet } from '@app/models/chart-data.model';
 import { CHART_COLORS, DEFAULT_BAR_COLOR } from '@app/utils/constants';
 import { CommonUtil } from '@app/utils/common.util';
@@ -29,6 +29,7 @@ import { MatSelectChange } from '@angular/material/select';
   selector: 'app-node-utilizations',
   templateUrl: './app-node-utilizations.component.html',
   styleUrls: ['./app-node-utilizations.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AppNodeUtilizationsComponent implements OnInit {
