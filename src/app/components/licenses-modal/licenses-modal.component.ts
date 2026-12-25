@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import { HttpClient } from '@angular/common/http';
 import { isDevMode } from '@angular/core';
@@ -25,6 +25,7 @@ import { isDevMode } from '@angular/core';
   selector: 'app-licenses-modal',
   templateUrl: './licenses-modal.component.html',
   styleUrls: ['./licenses-modal.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class LicensesModalComponent {

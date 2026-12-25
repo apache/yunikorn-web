@@ -24,6 +24,7 @@ import {
   OnChanges,
   SimpleChanges,
   OnDestroy,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
@@ -38,6 +39,7 @@ Chart.register(ArcElement, DoughnutController, Tooltip);
   selector: 'app-donut-chart',
   templateUrl: './donut-chart.component.html',
   styleUrls: ['./donut-chart.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class DonutChartComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {

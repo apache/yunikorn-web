@@ -16,13 +16,14 @@
  * limitations under the License.
  */
 
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { SchedulerHealthInfo } from '@app/models/scheduler-health-info.model';
 
 @Component({
   selector: 'app-healthchecks',
   templateUrl: './healthchecks.component.html',
   styleUrls: ['./healthchecks.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class HealthchecksComponent implements OnInit {
