@@ -24,6 +24,7 @@ import {
   OnChanges,
   SimpleChanges,
   OnDestroy,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
@@ -63,6 +64,7 @@ Chart.register(
   selector: 'app-area-chart',
   templateUrl: './area-chart.component.html',
   styleUrls: ['./area-chart.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AreaChartComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {

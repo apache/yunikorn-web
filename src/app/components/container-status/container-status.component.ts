@@ -16,13 +16,14 @@
  * limitations under the License.
  */
 
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { ChartDataItem } from '@app/models/chart-data.model';
 
 @Component({
   selector: 'app-container-status',
   templateUrl: './container-status.component.html',
   styleUrls: ['./container-status.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class ContainerStatusComponent implements OnInit {

@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSelectChange } from '@angular/material/select';
 import { MatSort } from '@angular/material/sort';
@@ -35,6 +35,7 @@ import { PartitionInfo } from '@app/models/partition-info.model';
   selector: 'app-nodes-view',
   templateUrl: './nodes-view.component.html',
   styleUrls: ['./nodes-view.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class NodesViewComponent implements OnInit {

@@ -16,7 +16,14 @@
  * limitations under the License.
  */
 
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  Input,
+  Output,
+  EventEmitter,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 
 import { QueueInfo, ToggleQueueChildrenEvent } from '@app/models/queue-info.model';
 import { NOT_AVAILABLE } from '@app/utils/constants';
@@ -26,6 +33,7 @@ import { queueScheduler } from 'rxjs';
   selector: 'app-queue-rack',
   templateUrl: './queue-rack.component.html',
   styleUrls: ['./queue-rack.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class QueueRackComponent implements OnInit {

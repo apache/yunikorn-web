@@ -21,7 +21,6 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { HAMMER_LOADER } from '@angular/platform-browser';
 
 import { AppComponent } from './app.component';
 import { EventBusService } from './services/event-bus/event-bus.service';
@@ -38,7 +37,6 @@ describe('AppComponent', () => {
       imports: [RouterTestingModule, NgxSpinnerModule, MatMenuModule, MatTooltipModule],
       providers: [
         { provide: EventBusService, useValue: MockEventBusService },
-        { provide: HAMMER_LOADER, useValue: () => new Promise(() => {}) },
         { provide: MatDialog, useValue: {} },
       ],
     }).compileComponents();

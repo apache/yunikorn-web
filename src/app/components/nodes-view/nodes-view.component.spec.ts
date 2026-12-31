@@ -25,7 +25,6 @@ import { AppNodeUtilizationsComponent } from '@app/components/app-node-utilizati
 import { VerticalBarChartComponent } from '@app/components/vertical-bar-chart/vertical-bar-chart.component';
 
 import { SchedulerService } from '@app/services/scheduler/scheduler.service';
-import { HAMMER_LOADER } from '@angular/platform-browser';
 import { MockSchedulerService, MockNgxSpinnerService } from '@app/testing/mocks';
 import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
@@ -55,7 +54,6 @@ describe('NodesViewComponent', () => {
       providers: [
         { provide: SchedulerService, useValue: MockSchedulerService },
         { provide: NgxSpinnerService, useValue: MockNgxSpinnerService },
-        { provide: HAMMER_LOADER, useValue: () => new Promise(() => {}) },
       ],
     }).compileComponents();
   });

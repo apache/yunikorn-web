@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { AreaDataItem } from '@app/models/area-data.model';
 
@@ -24,6 +24,7 @@ import { AreaDataItem } from '@app/models/area-data.model';
   selector: 'app-container-history',
   templateUrl: './container-history.component.html',
   styleUrls: ['./container-history.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class ContainerHistoryComponent implements OnInit {

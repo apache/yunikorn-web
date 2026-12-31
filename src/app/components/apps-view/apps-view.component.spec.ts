@@ -27,7 +27,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatSortModule } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { By, HAMMER_LOADER } from '@angular/platform-browser';
+import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterTestingModule } from '@angular/router/testing';
 import { AppInfo, StateLog } from '@app/models/app-info.model';
@@ -61,7 +61,6 @@ describe('AppsViewComponent', () => {
       providers: [
         { provide: SchedulerService, useValue: MockSchedulerService },
         { provide: NgxSpinnerService, useValue: MockNgxSpinnerService },
-        { provide: HAMMER_LOADER, useValue: () => new Promise(() => {}) },
       ],
     }).compileComponents();
     fixture = TestBed.createComponent(AppsViewComponent);

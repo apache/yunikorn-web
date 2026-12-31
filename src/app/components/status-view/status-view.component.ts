@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { finalize } from 'rxjs/operators';
 
@@ -27,6 +27,7 @@ import { SchedulerService } from '@app/services/scheduler/scheduler.service';
   selector: 'app-status-view',
   templateUrl: './status-view.component.html',
   styleUrls: ['./status-view.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class StatusViewComponent implements OnInit {
