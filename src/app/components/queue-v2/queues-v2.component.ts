@@ -86,7 +86,6 @@ export class QueueV2Component implements OnInit {
   }
 
   showQueueStats(status: string | undefined) {
-    console.log('sssss', status);
     if (status !== 'Active') {
       return '[Inactive]';
     } else {
@@ -336,7 +335,6 @@ function queueVisualization(rawData: QueueInfo, componentInstance: QueueV2Compon
         componentInstance.seletedInfo = d.data;
 
         if (isShowingDetails) {
-          console.log('showing details', componentInstance.seletedInfo);
           select(this).select('.cardMain').attr('stroke-width', 8).attr('stroke', '#50505c');
 
           select(this).select('.cardTop').attr('fill', '#95d5f9');
