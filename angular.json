@@ -69,9 +69,10 @@
             },
             "development": {
               "optimization": false,
-              "extractLicenses": true,
+              "extractLicenses": false,
               "sourceMap": true,
-              "namedChunks": true
+              "namedChunks": true,
+              "assets": ["src/favicon.ico", "src/assets", {"glob": "LICENSE", "input": "./", "output": "./"}, {"glob": "3rdpartylicenses.txt", "input": "src/dev", "output": "./"}]
             }
           },
           "defaultConfiguration": "production"

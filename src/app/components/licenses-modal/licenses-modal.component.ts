@@ -19,7 +19,6 @@
 import { Component } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import { HttpClient } from '@angular/common/http';
-import { isDevMode } from '@angular/core';
 
 @Component({
   selector: 'app-licenses-modal',
@@ -34,11 +33,9 @@ export class LicensesModalComponent {
     private dialogRef: MatDialogRef<LicensesModalComponent>,
     private httpClient: HttpClient
   ) {
-    // Licenses file is generated during build time and is available at /3rdpartylicenses.txt
-    // Dev mode uses the file from assets folder assets/example-licenses.txt
-    const licensePath = isDevMode() ? 'LICENSE' : '3rdpartylicenses.txt';
-
-    this.httpClient.get(licensePath, { responseType: 'text' }).subscribe((data) => {
+    // Licenses file is generated during the production build and is available at /3rdpartylicenses.txt
+    // The development build serves a placeholder file from src/dev instead, see angular.json
+    this.httpClient.get('3rdpartylicenses.txt', { responseType: 'text' }).subscribe((data) => {
       if (data) this.licenses = data.replace(/\n/g, '<br/>');
       else this.licenses = 'No licenses found';
     });
